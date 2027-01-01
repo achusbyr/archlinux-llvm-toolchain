@@ -1,0 +1,43 @@
+# Based on Arch Linux base-devel PKGBUILD (1-2)
+
+pkgname=base-devel-llvm
+pkgver=1
+pkgrel=1
+pkgdesc='Basic tools to build Arch Linux packages'
+arch=(any)
+url='https://www.archlinux.org'
+license=(GPL)
+depends=(
+  archlinux-keyring
+  autoconf
+  automake
+  binutils-llvm
+  bison
+  clang
+  debugedit
+  fakeroot
+  file
+  findutils
+  flex
+  gawk
+  gettext
+  grep
+  groff
+  gzip
+  libtool
+  m4
+  make
+  pacman
+  patch
+  pkgconf
+  sed
+  sudo
+  texinfo
+  which
+)
+provides=(
+  base-devel
+)
+conflicts=(
+  base-devel
+)

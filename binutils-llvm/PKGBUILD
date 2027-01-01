@@ -1,0 +1,50 @@
+# Based on CachyOS binutils PKGBUILD (toolchain/binutils 2.47-4)
+
+pkgname=binutils-llvm
+pkgver=1.0
+pkgrel=1
+pkgdesc='Dummy binutils package symlinking replaceable binaries to LLVM tools'
+arch=(any)
+url='https://llvm.org/'
+license=('Apache-2.0 WITH LLVM-exception')
+depends=(
+  lld
+  llvm
+)
+provides=(
+  binutils
+)
+conflicts=(
+  binutils
+  binutils-multilib
+)
+
+package() {
+  # Maps binutils /usr/bin names to their LLVM drop-in equivalents.
+  # Omitted intentionally:
+  #   as: llvm-as is the LLVM IR assembler, not a native assembler
+  #   ld.bfd, ld.gold: GNU-specific linkers
+  #   elfedit, gprof, gprofng*, gp-*: no drop-in LLVM equivalent
+  local -A llvm_tools=(
+    [addr2line]=llvm-addr2line
+    [ar]=llvm-ar
+    [c++filt]=llvm-cxxfilt
+    [dwp]=llvm-dwp
+    [ld]=ld.lld
+    [nm]=llvm-nm
+    [objcopy]=llvm-objcopy
+    [objdump]=llvm-objdump
+    [ranlib]=llvm-ranlib
+    [readelf]=llvm-readelf
+    [size]=llvm-size
+    [strings]=llvm-strings
+    [strip]=llvm-strip
+  )
+
+  install -d "${pkgdir}/usr/bin"
+
+  local name
+  for name in "${!llvm_tools[@]}"; do
+    ln -s "${llvm_tools[$name]}" "${pkgdir}/usr/bin/${name}"
+  done
+}

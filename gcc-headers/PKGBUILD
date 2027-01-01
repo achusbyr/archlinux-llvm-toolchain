@@ -1,0 +1,57 @@
+# Based on CachyOS gcc PKGBUILD (toolchain/gcc 16.2.1+r501+g4c5507b1d4e9-2)
+
+pkgname=gcc-headers
+pkgver=16.2.1+r501+g4c5507b1d4e9
+pkgrel=2
+pkgdesc='GCC C/C++ headers and libraries extracted from CachyOS gcc (no binaries)'
+arch=(x86_64)
+url='https://gcc.gnu.org'
+license=(
+  'GPL-3.0-or-later WITH GCC-exception-3.1'
+  GFDL-1.3-or-later
+)
+provides=(
+  "gcc=${pkgver}-${pkgrel}"
+)
+conflicts=(
+  gcc
+)
+options=(
+  !debug
+  !strip
+)
+_gcc_pkg="gcc-${pkgver}-${pkgrel}-x86_64_v4.pkg.tar.zst"
+source=(
+  "https://mirror.cachyos.org/repo/x86_64_v4/cachyos-znver4/${_gcc_pkg}"
+)
+noextract=(
+  "${_gcc_pkg}"
+)
+sha256sums=('SKIP')
+
+package() {
+  local _major="${pkgver%%.*}"
+  local _libdir="usr/lib/gcc/${CHOST}/${_major}"
+
+  bsdtar -xpf "${srcdir}/${_gcc_pkg}" -C "${pkgdir}" \
+    --exclude='.BUILDINFO' \
+    --exclude='.MTREE' \
+    --exclude='.PKGINFO'
+
+  rm -rf \
+    "${pkgdir}/usr/bin" \
+    "${pkgdir}/${_libdir}/cc1" \
+    "${pkgdir}/${_libdir}/cc1plus" \
+    "${pkgdir}/${_libdir}/collect2" \
+    "${pkgdir}/${_libdir}/g++-mapper-server" \
+    "${pkgdir}/${_libdir}/lto1" \
+    "${pkgdir}/${_libdir}/lto-wrapper" \
+    "${pkgdir}/${_libdir}/liblto_plugin.so" \
+    "${pkgdir}/${_libdir}/install-tools" \
+    "${pkgdir}/${_libdir}/plugin" \
+    "${pkgdir}/usr/lib/bfd-plugins" \
+    "${pkgdir}/usr/lib"/libcc1.so* \
+    "${pkgdir}/usr/share/info" \
+    "${pkgdir}/usr/share/locale" \
+    "${pkgdir}/usr/share/man/man1"
+}
